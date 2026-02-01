@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: 255 255 255;
+    --color-bg-secondary: 249 250 251;
+    --color-bg-tertiary: 243 244 246;
+    --color-text-primary: 17 24 39;
+    --color-text-secondary: 75 85 99;
+    --color-text-tertiary: 156 163 175;
+    --color-accent: 249 115 22;
+    --color-accent-hover: 234 88 12;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    
+    --glass-blur: 12px;
+    --glass-bg-light: rgba(255, 255, 255, 0);
+    --glass-bg-dark: rgba(32, 33, 42, 0.12);
+    --glass-border-light: rgba(255, 255, 255, 0.25);
+    --glass-border-dark: rgba(255, 255, 255, 0.15);
+    --glass-shadow-light: 0 4px 20px rgba(0, 0, 0, 0.10);
+    --glass-shadow-dark: 0 4px 20px rgba(0, 0, 0, 0.30);
+  }
+
+  .dark {
+    --color-bg-primary: 17 24 39;
+    --color-bg-secondary: 31 41 55;
+    --color-bg-tertiary: 55 65 81;
+    --color-text-primary: 243 244 246;
+    --color-text-secondary: 209 213 219;
+    --color-text-tertiary: 156 163 175;
+    --color-accent: 251 146 60;
+    --color-accent-hover: 253 186 116;
+  }
+
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  body {
+    @apply bg-[rgb(var(--color-bg-primary))] text-[rgb(var(--color-text-primary))] antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-md;
+  }
+
+  .card {
+    background-color: var(--glass-bg-light);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border-light);
+    box-shadow: var(--glass-shadow-light);
+    border-radius: 16px;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-[rgb(var(--color-accent))] text-white hover:bg-[rgb(var(--color-accent-hover))] focus:ring-saffron-500;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:bg-gray-300 dark:hover:bg-gray-600;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-saffron-500 via-marigold-500 to-turmeric-500 bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24;
+  }
+
+  .hero-byline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.375rem;
+    letter-spacing: 0.025em;
+    line-height: 1.6;
+  }
+
+  .section-tab {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-600;
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+.goog-te-gadget > span {
+  display: none !important;
+}
+
+.goog-logo-link {
+  display: none !important;
+}
+
+.goog-te-combo {
+  display: none !important;
+}
+
+#google_translate_element {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+iframe.goog-te-menu-frame {
+  max-width: 100% !important;
+}
+
+.skiptranslate iframe {
+  visibility: hidden !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background-color: var(--glass-bg-dark);
+    border-color: var(--glass-border-dark);
+    box-shadow: var(--glass-shadow-dark);
+  }
+}
+
+.dark .card {
+  background-color: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-dark);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background-color: rgba(255, 255, 255, 0.70);
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { 
+      background-color: rgba(32, 33, 42, 0.70); 
+    }
+  }
+  .dark .card {
+    background-color: rgba(32, 33, 42, 0.70);
+  }
+}
+
+.card img { 
+  display: block; 
+}
+
+/* Hover Effect for Image Cards - Drop-in Solution */
+.hover-reveal-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-reveal-card .card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 16rem; /* h-64 in Tailwind = 256px */
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.hover-reveal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover state with 400ms delay */
+.hover-reveal-card:hover img {
+  /* Delay before effect starts */
+  transition-delay: 400ms;
+  /* Switch to contain to show full image */
+  object-fit: contain !important;
+  /* Slight scale down to indicate interaction */
+  transform: scale(0.95);
+  /* Add subtle shadow for depth */
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+/* Optional: Special treatment for Bollywood section */
+[data-section-id="bollywood"] .hover-reveal-card:hover img,
+.bollywood-card:hover img {
+  /* Bollywood posters get full reveal */
+  object-fit: contain !important;
+  background: #0a0a0a;
+}
+
+/* Smooth exit transition (no delay on mouse leave) */
+.hover-reveal-card:not(:hover) img {
+  transition-delay: 0ms;
+}
+
+/* Optional: Add a subtle overlay that appears on hover */
+.hover-reveal-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    transparent 70%, 
+    rgba(0,0,0,0.7) 100%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  transition-delay: 400ms;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hover-reveal-card:hover::after {
+  opacity: 1;
+}
+
+/* Keep text content above overlay */
+.hover-reveal-card .card-content {
+  position: relative;
+  z-index: 2;
+}

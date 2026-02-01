@@ -1,0 +1,52 @@
+modules = ["web", "python-3.12", "nodejs-22"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "dev-server"
+
+[[workflows.workflow]]
+name = "dev-server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000
+
+[[ports]]
+localPort = 35985
+externalPort = 3002
+
+[[ports]]
+localPort = 46771
+externalPort = 3001
+
+[deployment]
+deploymentTarget = "static"
+run = ["npx", "vite", "preview", "--host=0.0.0.0", "--port=5000"]
+build = ["npm", "run", "build"]
+publicDir = "dist"
